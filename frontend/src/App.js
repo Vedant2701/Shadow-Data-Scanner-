@@ -9,6 +9,7 @@ import {
   Button,
   FormControl,
   FormLabel,
+  LinearProgress,
   RadioGroup,
   FormControlLabel,
   Radio,
@@ -38,6 +39,7 @@ function App() {
   const [jsonOutput, setJsonOutput] = useState(null);
   const [displayMode, setDisplayMode] = useState('highlight'); // 'highlight' or 'mask'
   const [tabValue, setTabValue] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   // Handle file upload
   const handleFileUpload = async (event) => {
@@ -54,31 +56,35 @@ function App() {
     formData.append('file', file);
 
     try {
-      const response = await fetch('/api/upload', {
+      setLoading(true);
+      const response = await fetch('/api/get-sensitive-info', {
         method: 'POST',
         body: formData,
       });
       const data = await response.json();
       if (response.ok) {
         setUploadResponse(data.message);
-        setFileContent(data.file_content);
+        setFileContent(data.sensitive_info);
         setJsonOutput(data);
+        setLoading(false);
       } else {
         setUploadResponse(data.error || 'Error uploading file');
         setFileContent('');
         setJsonOutput(data);
+        setLoading(false);
       }
     } catch (error) {
       console.error('Error uploading file:', error);
       setUploadResponse('Error uploading file');
       setFileContent('');
       setJsonOutput(null);
+      setLoading(false);
     }
   };
 
   // Highlight text within angular brackets
   const highlightContent = (text) => {
-    const regex = /(<[^>]+>)/g;
+    const regex = /(<#.*#>)/g;
     const parts = text.split(regex);
     return parts.map((part, index) => {
       if (regex.test(part)) {
@@ -93,7 +99,7 @@ function App() {
               fontWeight: 'bold'
             }}
           >
-            {part}
+            {part.replace(/<# /g, '').replace(/ #>/g, '')}
           </span>
         );
       }
@@ -103,7 +109,7 @@ function App() {
 
   // Mask text within angular brackets
   const maskContent = (text) => {
-    return text.replace(/<[^>]+>/g, '***');
+    return text.replace(/<#.*#>/g, '************');
   };
 
   // Handle display mode change
@@ -162,17 +168,18 @@ function App() {
             )}
           </CardContent>
         </Card>
+        {loading && <LinearProgress />}
 
         {/* Tabs Section */}
         {(jsonOutput || fileContent) && (
           <>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <Tabs value={tabValue} onChange={handleTabChange}>
-                <Tab label="JSON Output" id="tab-0" aria-controls="tabpanel-0" />
-                <Tab label="File Content" id="tab-1" aria-controls="tabpanel-1" />
+                {/* <Tab label="JSON Output" id="tab-0" aria-controls="tabpanel-0" /> */}
+                <Tab label="File Content" id="tab-0" aria-controls="tabpanel-0" />
               </Tabs>
             </Box>
-            <TabPanel value={tabValue} index={0}>
+            {/* <TabPanel value={tabValue} index={0}>
               {jsonOutput && (
                 <Card sx={{ padding: 2, marginBottom: 3 }}>
                   <CardContent>
@@ -188,8 +195,8 @@ function App() {
                   </CardContent>
                 </Card>
               )}
-            </TabPanel>
-            <TabPanel value={tabValue} index={1}>
+            </TabPanel> */}
+            <TabPanel value={tabValue} index={0}>
               {fileContent && (
                 <>
                   <Card sx={{ padding: 2, marginBottom: 3 }}>
