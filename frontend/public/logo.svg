@@ -1,0 +1,59 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient for strokes and fills -->
+    <linearGradient id="grad1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#39FF14"/>
+      <stop offset="100%" stop-color="#00FF90"/>
+    </linearGradient>
+    <!-- Drop shadow filter to improve text legibility -->
+    <filter id="textShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="1" dy="1" stdDeviation="2" flood-color="#000000" />
+    </filter>
+  </defs>
+  
+  <!-- Dark Background -->
+  <rect width="200" height="200" fill="#121212"/>
+  
+  <!-- Outer Bold Polygon with Glow Effect -->
+  <polygon 
+    points="100,20 30,60 15,130 100,190 185,130 170,60" 
+    fill="none" 
+    stroke="url(#grad1)" 
+    stroke-width="6" 
+  />
+  
+  <!-- Inner Polygon filled with gradient for extra style -->
+  <polygon 
+    points="100,30 40,70 25,140 100,170 175,140 160,70" 
+    fill="url(#grad1)" 
+    opacity="0.6"
+  />
+  
+  <!-- Bold Product Initials with drop shadow for enhanced visibility -->
+  <text 
+    x="100" 
+    y="105" 
+    text-anchor="middle" 
+    fill="#FFFFFF" 
+    font-size="32" 
+    font-family="Arial, sans-serif" 
+    font-weight="bold"
+    filter="url(#textShadow)"
+  >
+    SDS
+  </text>
+  
+  <!-- Team Name in Italic with drop shadow -->
+  <text 
+    x="100" 
+    y="140" 
+    text-anchor="middle" 
+    fill="#FFFFFF" 
+    font-size="16" 
+    font-family="Arial, sans-serif" 
+    font-style="italic"
+    filter="url(#textShadow)"
+  >
+    Access Denied
+  </text>
+</svg>
